@@ -1,0 +1,1724 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التعلم التفاعلي | مدرسة محمد بن راشد</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== المتغيرات العامة ==================== */
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #66bb6a;
+            --primary-dark: #1b5e20;
+            --secondary: #43a047;
+            --bg-main: #e8f5e9;
+            --bg-light: #f1f8e9;
+            --bg-white: #ffffff;
+            --text-dark: #000000;
+            --text-gray: #555555;
+            --border: #a5d6a7;
+            --success: #4caf50;
+            --error: #f44336;
+            --warning: #ff9800;
+            --gold: #d4af37;
+        }
+
+        /* ==================== الإعدادات العامة ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ==================== إخفاء/إظهار الأقسام ==================== */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== صفحة الغلاف ==================== */
+        #coverSection {
+            display: block;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .cover-logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .cover-title {
+            font-size: 2.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cover-school {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cover-description {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            max-width: 400px;
+            margin: 20px auto;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid white;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-family: 'Cairo', sans-serif;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+            transform: scale(1.02);
+        }
+
+        #errorMsg {
+            display: none;
+            background: var(--error);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ==================== أقسام الوحدات ==================== */
+        .unit-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .unit-badge {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .unit-title {
+            font-size: 2em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .unit-subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* ==================== صندوق المحتوى ==================== */
+        .content-box {
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 0 0 15px 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .content-box h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .text-content {
+            font-size: 1.15em;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: justify;
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* ==================== الجداول ==================== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid var(--border);
+            font-size: 1em;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .comparison-table tr:hover {
+            background: #c8e6c9;
+        }
+
+        /* ==================== SVG ==================== */
+        .svg-container {
+            width: 100%;
+            overflow-x: auto;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .svg-container svg {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ==================== الأسئلة ==================== */
+        .question-card {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        .q-number {
+            background: var(--bg-light);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            border: 2px solid var(--border);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: right;
+            font-size: 1.1em;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: var(--bg-light);
+            transition: width 0.3s;
+            z-index: 0;
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            width: 100%;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .option-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .option-btn.correct {
+            background: #c8e6c9;
+            border-color: var(--success);
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            background: #ffcdd2;
+            border-color: var(--error);
+        }
+
+        /* ==================== التغذية الراجعة ==================== */
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 700;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            background: #c8e6c9;
+            color: #1b5e20;
+            border: 3px solid var(--success);
+        }
+
+        .feedback-wrong {
+            background: #ffcdd2;
+            color: #b71c1c;
+            border: 3px solid var(--error);
+        }
+
+        .feedback-explanation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(0,0,0,0.1);
+            font-weight: 400;
+            font-size: 0.95em;
+        }
+
+        /* ==================== أزرار التنقل ==================== */
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .next-question-btn,
+        .next-unit-btn {
+            display: none;
+        }
+
+        /* ==================== صفحة النتيجة ==================== */
+        .result-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 4em;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .result-percentage {
+            font-size: 2em;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .result-grade {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: var(--bg-light);
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        /* ==================== الشهادة ==================== */
+        #certificateCanvas {
+            display: none;
+            max-width: 100%;
+            height: auto;
+            margin: 30px auto;
+            border: 5px solid var(--gold);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        #downloadCertBtn {
+            display: none;
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        #downloadCertBtn:hover {
+            background: #b8860b;
+            transform: scale(1.05);
+        }
+
+        /* ==================== لوحة المعلم ==================== */
+        .teacher-dashboard {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-stat {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .dashboard-stat-number {
+            font-size: 2.5em;
+            font-weight: 900;
+        }
+
+        .dashboard-stat-label {
+            font-size: 1em;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .students-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+        }
+
+        .students-table td {
+            padding: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .students-table tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        /* ==================== التذييل ==================== */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--primary-dark);
+            color: white;
+            margin-top: 50px;
+            font-size: 0.95em;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* ==================== Responsive ==================== */
+        @media (max-width: 768px) {
+            .cover-title { font-size: 1.8em; }
+            .unit-title { font-size: 1.5em; }
+            .question-text { font-size: 1.1em; }
+            .result-score { font-size: 3em; }
+            .container { padding: 10px; }
+            .content-box { padding: 20px; }
+            .question-card { padding: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .cover-title { font-size: 1.5em; }
+            .btn-primary { padding: 15px 30px; font-size: 1.1em; }
+            .option-btn { font-size: 1em; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== صفحة الغلاف ==================== -->
+    <div class="section" id="coverSection">
+        <div class="cover-logo">💧</div>
+        <h1 class="cover-title">مستقبل إمدادات المياه والطلب عليها في دول الخليج العربية</h1>
+        <p class="cover-school">🏫 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي</p>
+        <p class="cover-description">
+            استعد لرحلة تعليمية تفاعلية مميزة حول مستقبل المياه في دول الخليج العربية! 
+            ستختبر معلوماتك من خلال 5 وحدات تعليمية تحتوي على 25 سؤالاً متنوعاً، 
+            وستحصل على شهادة إنجاز احترافية في النهاية.
+        </p>
+
+        <div class="input-group">
+            <label for="studentName">اسم الطالب *</label>
+            <input type="text" id="studentName" placeholder="أدخل اسمك الكامل" required>
+        </div>
+
+        <div class="input-group">
+            <label for="studentGrade">الشعبة *</label>
+            <input type="text" id="studentGrade" placeholder="مثال: 9-1" required>
+        </div>
+
+        <div id="errorMsg">⚠️ يرجى إدخال جميع البيانات المطلوبة</div>
+
+        <button class="btn-primary" id="startBtn">ابدأ النشاط ▶</button>
+    </div>
+
+    <!-- ==================== الوحدات الخمس ==================== -->
+    <div id="unitsContainer"></div>
+
+    <!-- ==================== صفحة النتيجة ==================== -->
+    <div class="section" id="resultSection">
+        <div class="container">
+            <div class="result-container">
+                <h1 style="color: var(--primary); font-size: 2.5em; margin-bottom: 20px;">
+                    🎉 أحسنت! لقد أكملت النشاط
+                </h1>
+                
+                <div class="result-score" id="finalScore">0</div>
+                <div class="result-percentage" id="finalPercentage">0%</div>
+                <div class="result-grade" id="finalGrade"></div>
+
+                <div class="result-stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="wrongCount">0</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="timeTaken">0</div>
+                        <div class="stat-label">الوقت المستغرق</div>
+                    </div>
+                </div>
+
+                <canvas id="certificateCanvas"></canvas>
+                <button id="downloadCertBtn">📥 تحميل الشهادة</button>
+                
+                <div class="navigation-buttons" style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="location.reload()">🔄 بدء نشاط جديد</button>
+                    <button class="btn-secondary" onclick="showTeacherDashboard()">👨‍🏫 لوحة المعلم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== لوحة المعلم ==================== -->
+    <div class="section" id="teacherSection">
+        <div class="container">
+            <div class="teacher-dashboard">
+                <h1 style="color: var(--primary); text-align: center; margin-bottom: 30px;">
+                    👨‍🏫 لوحة تحكم المعلم
+                </h1>
+
+                <div class="dashboard-stats" id="dashboardStats"></div>
+
+                <h2 style="color: var(--primary); margin: 30px 0 20px;">📊 سجل الطلاب</h2>
+                <div style="overflow-x: auto;">
+                    <table class="students-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الاسم</th>
+                                <th>الشعبة</th>
+                                <th>الدرجة</th>
+                                <th>النسبة</th>
+                                <th>التقييم</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="navigation-buttons" style="margin-top: 30px;">
+                    <button class="btn-secondary" onclick="clearAllData()">🗑️ مسح جميع البيانات</button>
+                    <button class="btn-secondary" onclick="showSection('resultSection')">⬅️ رجوع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== التذييل ==================== -->
+    <div class="footer">
+        تصميم: <a href="#">رائد السقار</a> | 
+        🎓 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي | 
+        2025
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // ==================== بنية البيانات الأساسية ====================
+        const appState = {
+            currentUnit: 0,
+            currentQuestion: 0,
+            answeredInUnit: 0,
+            answers: [],
+            score: 0,
+            studentName: '',
+            studentGrade: '',
+            startTime: null
+        };
+
+        // ==================== بيانات الوحدات ====================
+        const units = [
+            {
+                id: 1,
+                title: "الوحدة الأولى: الفكرة الرئيسية والمفاهيم",
+                bloomLevel: "تذكّر",
+                badge: "📘",
+                emoji: "📖",
+                contentType: "text",
+                content: `
+                    <p>يُعدّ الماء عنصراً جوهرياً للحياة، ويُعتبر جميع الدول الحصول على حقوق الإنسان الأساسية. وتمثل الخدمات المستمدة منه حجر الأساس للتنمية عليه، وهو أساسي للارتقاء الزراعي والصناعي، إذ تعدّ المياه الجوفية أحد أهم المصادر التقليدية للمياه العذبة في المنطقة.</p>
+                    <p>تشهد دول مجلس التعاون تغيراً وتحدياً مستمراً في مجال المياه، وذلك بسبب النمو السكاني المتسارع، والتوسع الحضري الكبير، والتطور الصناعي والزراعي الملحوظ. وقد أدّى ذلك إلى ارتفاع الطلب على المياه بشكل كبير، بينما لا تزال المصادر المائية التقليدية محدودة، مما يستدعي البحث عن حلول مبتكرة ومستدامة لضمان استدامة الموارد المائية للأجيال القادمة.</p>
+                `,
+                questions: [
+                    {
+                        text: "ما هو العنصر الجوهري الذي يدور حوله هذا الدرس؟",
+                        options: [
+                            "المياه بوصفها مورداً حيوياً وأساسياً للحياة",
+                            "النفط بوصفه مصدراً رئيسياً للطاقة في الخليج",
+                            "الغاز الطبيعي بوصفه ثروة وطنية مهمة جداً",
+                            "الطاقة الشمسية بوصفها بديلاً نظيفاً ومتجدداً"
+                        ],
+                        correctIndex: 0,
+                        explanation: "يدور الدرس بأكمله حول المياه باعتبارها عنصراً جوهرياً للحياة وحقاً من حقوق الإنسان الأساسية."
+                    },
+                    {
+                        text: "ما هي التحديات الرئيسية التي تواجه دول الخليج في مجال المياه؟",
+                        options: [
+                            "التغيرات المناخية وتدني درجات الحرارة الموسمية",
+                            "النمو السكاني والتوسع الحضري والصناعي المتسارع",
+                            "قلة الاستثمار في البنية التحتية السياحية فقط",
+                            "ارتفاع نسبة الأمطار في فصل الصيف الحار"
+                        ],
+                        correctIndex: 1,
+                        explanation: "تشهد دول مجلس التعاون تحديات كبيرة بسبب النمو السكاني المتسارع والتوسع الحضري والصناعي والزراعي."
+                    },
+                    {
+                        text: "ما هي المصادر الرئيسية للمياه العذبة في المنطقة العربية؟",
+                        options: [
+                            "مياه البحار المفتوحة والمحيطات الدولية المشتركة",
+                            "المياه الجوفية ومصادرها التقليدية المحدودة في المنطقة",
+                            "مياه الأنهار الكبيرة والبحيرات العظمى المشتركة",
+                            "مياه الأمطار الموسمية الغزيرة طوال فصول السنة"
+                        ],
+                        correctIndex: 1,
+                        explanation: "تُعدّ المياه الجوفية أحد أهم المصادر التقليدية للمياه العذبة في المنطقة العربية."
+                    },
+                    {
+                        text: "ما السبب الرئيسي وراء ارتفاع الطلب على المياه في الخليج؟",
+                        options: [
+                            "تراجع النشاط الاقتصادي في القطاعات التجارية والصناعية",
+                            "انخفاض عدد السكان بسبب الهجرة إلى الخارج",
+                            "النمو السكاني والتوسع الحضري والزراعي والصناعي",
+                            "زيادة الموارد المائية الطبيعية بشكل ملحوظ وكبير"
+                        ],
+                        correctIndex: 2,
+                        explanation: "أدّى النمو السكاني والتوسع الحضري والصناعي والزراعي إلى ارتفاع الطلب على المياه بشكل كبير."
+                    },
+                    {
+                        text: "ما الذي يستدعيه الوضع المائي الحالي في دول الخليج؟",
+                        options: [
+                            "التخلي عن التنمية الاقتصادية لصالح الموارد المائية",
+                            "البحث عن حلول مبتكرة ومستدامة لضمان استدامة المياه",
+                            "الاعتماد الكامل على المياه المستوردة من الخارج",
+                            "تقنين استهلاك المياه بشكل صارم جداً ودائم"
+                        ],
+                        correctIndex: 1,
+                        explanation: "يستدعي الوضع البحث عن حلول مبتكرة ومستدامة لضمان استدامة الموارد المائية للأجيال القادمة."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "الوحدة الثانية: إمدادات المياه وأهميتها",
+                bloomLevel: "فهم",
+                badge: "💡",
+                emoji: "🧠",
+                contentType: "text",
+                content: `
+                    <p>تتمثل إمدادات المياه في المنطقة العربية بمصادرها المختلفة. أولاً: المياه الجوفية، وهي مجموعة من المياه الموجودة على عمق كبير في باطن الأرض، وتعتمد عليها المنطقة بشكل رئيسي. ثانياً: المياه السطحية، مثل: الأنهار والبحيرات، وتُعدّ هذه المصادر محدودة في دول الخليج.</p>
+                    <p>تتفاوت نسب توفر المياه في العالم، حيث تقدّر نسبة المياه العذبة في العالم بنحو 3% فقط، بينما تشكل المياه المالحة حوالي 97% من إجمالي المياه على سطح الأرض. وتُعدّ مسألة ندرة المياه من أكبر التحديات التي تواجه المنطقة العربية بأكملها.</p>
+                    <p>وفقاً لتقديرات البنك الدولي، فإن الطلب على المياه في دول الخليج العربية يتجاوز العرض المتاح، مما يستدعي التخطيط الاستراتيجي طويل المدى لمواجهة هذا التحدي الكبير.</p>
+                `,
+                questions: [
+                    {
+                        text: "ما هما المصدران الرئيسيان لإمدادات المياه في المنطقة العربية؟",
+                        options: [
+                            "المياه الجوفية الموجودة في أعماق باطن الأرض",
+                            "مياه الأمطار الموسمية والمياه المستوردة من الخارج",
+                            "مياه البحار المالحة ومياه الصرف الصحي المعالجة",
+                            "مياه الأنهار الجليدية ومياه الينابيع الطبيعية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تتمثل إمدادات المياه في المنطقة العربية بالمياه الجوفية والمياه السطحية مثل الأنهار والبحيرات."
+                    },
+                    {
+                        text: "ما هي نسبة المياه العذبة المتوفرة في العالم تقريباً؟",
+                        options: [
+                            "نسبة ضئيلة جداً لا تتجاوز الثلاثة بالمئة من المجموع",
+                            "نسبة كبيرة تقدر بحوالي خمسين بالمئة من الإجمالي",
+                            "نسبة متوسطة تقدر بحوالي خمسة وعشرين بالمئة",
+                            "نسبة عالية تصل إلى سبعين بالمئة من المجموع"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تقدّر نسبة المياه العذبة في العالم بنحو 3% فقط، بينما تشكل المياه المالحة حوالي 97%."
+                    },
+                    {
+                        text: "ما المقصود بالمياه الجوفية كما ورد في الدرس؟",
+                        options: [
+                            "المياه المالحة الموجودة في البحار والمحيطات",
+                            "مجموعة المياه الموجودة في أعماق باطن الأرض",
+                            "المياه الناتجة عن ذوبان الجليد في القطبين",
+                            "مياه الأمطار المتجمعة في السدود والخزانات"
+                        ],
+                        correctIndex: 1,
+                        explanation: "المياه الجوفية هي مجموعة من المياه الموجودة على عمق كبير في باطن الأرض."
+                    },
+                    {
+                        text: "ما هي نسبة المياه المالحة من إجمالي المياه على سطح الأرض؟",
+                        options: [
+                            "نسبة ضئيلة لا تتجاوز الثلاثة بالمئة من المجموع",
+                            "نسبة عالية تصل إلى سبعة وتسعين بالمئة تقريباً",
+                            "نسبة متوسطة تقدر بحوالي خمسين بالمئة فقط",
+                            "نسبة قليلة جداً لا تتجاوز العشرة بالمئة"
+                        ],
+                        correctIndex: 1,
+                        explanation: "تشكل المياه المالحة حوالي 97% من إجمالي المياه على سطح الأرض."
+                    },
+                    {
+                        text: "لماذا تُعدّ مسألة ندرة المياه من أكبر التحديات في المنطقة؟",
+                        options: [
+                            "بسبب وفرة الموارد المائية الطبيعية بشكل استثنائي",
+                            "بسبب محدودية المصادر التقليدية وارتفاع الطلب الكبير",
+                            "بسبب انخفاض عدد السكان في معظم دول المنطقة",
+                            "بسبب تراجع الأنشطة الاقتصادية بشكل ملحوظ"
+                        ],
+                        correctIndex: 1,
+                        explanation: "تُعدّ ندرة المياه من أكبر التحديات بسبب محدودية المصادر التقليدية مع ارتفاع الطلب المتزايد."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "الوحدة الثالثة: المصادر الرئيسية للمياه",
+                bloomLevel: "تطبيق",
+                badge: "🔧",
+                emoji: "⚙️",
+                contentType: "table",
+                content: `
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>المصدر</th>
+                                <th>النوع</th>
+                                <th>النسبة</th>
+                                <th>الملاءمة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🌊 الأنهار 1/2</td>
+                                <td>سطحية</td>
+                                <td>97%</td>
+                                <td>صعبة ومحدودة في الخليج</td>
+                            </tr>
+                            <tr>
+                                <td>🏜️ المياه الجوفية</td>
+                                <td>جوفية</td>
+                                <td>31.4%</td>
+                                <td>الأكثر استخداماً في المنطقة</td>
+                            </tr>
+                            <tr>
+                                <td>💧 المياه الحلوة</td>
+                                <td>عذبة</td>
+                                <td>3%</td>
+                                <td>متاحة للاستخدام البشري والزراعي</td>
+                            </tr>
+                            <tr>
+                                <td>🧂 المياه المالحة</td>
+                                <td>مالحة</td>
+                                <td>97%</td>
+                                <td>تحتاج تحلية لتصبح صالحة للاستخدام</td>
+                            </tr>
+                            <tr>
+                                <td>☁️ الأمطار</td>
+                                <td>طبيعية</td>
+                                <td>0.9%</td>
+                                <td>مصدر متجدد لكنه قليل في الخليج</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                questions: [
+                    {
+                        text: "بناءً على الجدول، ما هو المصدر الأكثر استخداماً في دول الخليج؟",
+                        options: [
+                            "مياه الأنهار السطحية القادمة من خارج الحدود",
+                            "المياه الجوفية الموجودة في باطن الأرض",
+                            "مياه الأمطار الموسمية المتساقطة في الشتاء",
+                            "المياه المستوردة من الدول المجاورة عبر الأنابيب"
+                        ],
+                        correctIndex: 1,
+                        explanation: "وفقاً للجدول، تُعدّ المياه الجوفية الأكثر استخداماً بنسبة 31.4% في المنطقة."
+                    },
+                    {
+                        text: "ما هو الإجراء اللازم لجعل المياه المالحة صالحة للاستخدام؟",
+                        options: [
+                            "تركها فترة طويلة تحت أشعة الشمس المباشرة",
+                            "إجراء عملية التحلية لتحويلها إلى مياه عذبة",
+                            "خلطها مع الأملاح والمعادن الطبيعية المختلفة",
+                            "تجميدها لفترات طويلة عند درجات منخفضة"
+                        ],
+                        correctIndex: 1,
+                        explanation: "تحتاج المياه المالحة إلى التحلية لتصبح صالحة للاستخدام البشري والزراعي."
+                    },
+                    {
+                        text: "ما نسبة المياه العذبة المتوفرة في العالم حسب المعطيات؟",
+                        options: [
+                            "نسبة ضئيلة لا تتجاوز الثلاثة بالمئة من المجموع",
+                            "نسبة متوسطة تقدر بحوالي خمسين بالمئة فقط",
+                            "نسبة كبيرة تصل إلى سبعة وتسعين بالمئة",
+                            "نسبة مرتفعة جداً تفوق التسعين بالمئة بقليل"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تشكل المياه العذبة حوالي 3% فقط من إجمالي المياه على سطح الأرض."
+                    },
+                    {
+                        text: "لماذا تُعدّ مياه الأنهار صعبة ومحدودة في دول الخليج؟",
+                        options: [
+                            "بسبب عدم وجود أنهار دائمة ومياه سطحية كافية",
+                            "بسبب تلوثها الكبير من المصانع والأنشطة البشرية",
+                            "بسبب ارتفاع درجة حرارتها في معظم فصول السنة",
+                            "بسبب بعدها الجغرافي الكبير عن المناطق السكنية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تواجه دول الخليج محدودية في المياه السطحية والأنهار بسبب طبيعتها الجغرافية الصحراوية."
+                    },
+                    {
+                        text: "ما هو المصدر المتجدد الذي يعتبر قليلاً في منطقة الخليج؟",
+                        options: [
+                            "المياه الجوفية المخزنة في طبقات الأرض العميقة",
+                            "مياه الأمطار المتساقطة في المواسم المختلفة",
+                            "مياه البحار المالحة المحيطة بالمنطقة بأكملها",
+                            "المياه المستخرجة من أعماق المحيطات والبحار"
+                        ],
+                        correctIndex: 1,
+                        explanation: "تُعدّ الأمطار مصدراً متجدداً لكنها قليلة في الخليج بنسبة 0.9% فقط."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "الوحدة الرابعة: تحليل مصادر المياه",
+                bloomLevel: "تحليل",
+                badge: "🔍",
+                emoji: "📊",
+                contentType: "svg",
+                content: `
+                    <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- الخلفية -->
+                        <rect width="700" height="500" fill="#f1f8e9"/>
+                        
+                        <!-- العنوان -->
+                        <text x="350" y="40" text-anchor="middle" fill="#1b5e20" font-family="Cairo,sans-serif" font-size="22" font-weight="bold">تحليل مصادر المياه في المنطقة العربية</text>
+                        
+                        <!-- المركز: الموارد المائية -->
+                        <ellipse cx="350" cy="260" rx="110" ry="60" fill="#2e7d32" stroke="#1b5e20" stroke-width="3"/>
+                        <text x="350" y="255" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="18" font-weight="bold">الموارد المائية</text>
+                        <text x="350" y="280" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="14">في المنطقة العربية</text>
+                        
+                        <!-- الفرع العلوي: المياه الجوفية -->
+                        <ellipse cx="150" cy="100" rx="110" ry="50" fill="#66bb6a" stroke="#1b5e20" stroke-width="2"/>
+                        <text x="150" y="95" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="16" font-weight="bold">المياه الجوفية</text>
+                        <text x="150" y="120" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="14">31.4%</text>
+                        
+                        <!-- الفرع الأيمن: المياه السطحية -->
+                        <ellipse cx="580" cy="100" rx="110" ry="50" fill="#43a047" stroke="#1b5e20" stroke-width="2"/>
+                        <text x="580" y="95" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="16" font-weight="bold">الأنهار</text>
+                        <text x="580" y="120" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="14">محدودة في الخليج</text>
+                        
+                        <!-- الفرع الأيسر: التحلية -->
+                        <ellipse cx="150" cy="420" rx="110" ry="50" fill="#a5d6a7" stroke="#1b5e20" stroke-width="2"/>
+                        <text x="150" y="415" text-anchor="middle" fill="#1b5e20" font-family="Cairo,sans-serif" font-size="16" font-weight="bold">التحلية</text>
+                        <text x="150" y="440" text-anchor="middle" fill="#1b5e20" font-family="Cairo,sans-serif" font-size="14">حل استراتيجي</text>
+                        
+                        <!-- الفرع الأيمن السفلي: إعادة التدوير -->
+                        <ellipse cx="580" cy="420" rx="110" ry="50" fill="#81c784" stroke="#1b5e20" stroke-width="2"/>
+                        <text x="580" y="415" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="16" font-weight="bold">إعادة التدوير</text>
+                        <text x="580" y="440" text-anchor="middle" fill="white" font-family="Cairo,sans-serif" font-size="14">للحفاظ على الموارد</text>
+                        
+                        <!-- الخطوط -->
+                        <line x1="350" y1="200" x2="200" y2="150" stroke="#2e7d32" stroke-width="3"/>
+                        <line x1="350" y1="200" x2="500" y2="150" stroke="#2e7d32" stroke-width="3"/>
+                        <line x1="350" y1="320" x2="200" y2="380" stroke="#2e7d32" stroke-width="3"/>
+                        <line x1="350" y1="320" x2="500" y2="380" stroke="#2e7d32" stroke-width="3"/>
+                        
+                        <!-- سهم النمو السكاني -->
+                        <polygon points="650,260 670,255 670,265" fill="#f44336"/>
+                        <text x="610" y="280" text-anchor="middle" fill="#f44336" font-family="Cairo,sans-serif" font-size="13" font-weight="bold">ارتفاع</text>
+                        <text x="610" y="295" text-anchor="middle" fill="#f44336" font-family="Cairo,sans-serif" font-size="13" font-weight="bold">الطلب</text>
+                    </svg>
+                `,
+                questions: [
+                    {
+                        text: "بناءً على الشكل البياني، ما هو المصدر الأكثر استخداماً في المنطقة؟",
+                        options: [
+                            "مياه الأنهار السطحية القادمة من الدول المجاورة",
+                            "المياه الجوفية بنسبة واحد وثلاثين فاصلة أربعة بالمئة",
+                            "مياه التحلية المنتجة في المحطات الصناعية الكبيرة",
+                            "مياه الأمطار الموسمية المتساقطة في فصل الشتاء"
+                        ],
+                        correctIndex: 1,
+                        explanation: "يوضح الشكل أن المياه الجوفية تُعدّ المصدر الأكثر استخداماً بنسبة 31.4%."
+                    },
+                    {
+                        text: "ما هي العلاقة بين النمو السكاني والطلب على المياه في الخليج؟",
+                        options: [
+                            "علاقة عكسية حيث يقل الطلب مع زيادة السكان",
+                            "علاقة طردية حيث يرتفع الطلب مع زيادة السكان",
+                            "علاقة ثابتة لا تتغير بتغير عدد السكان",
+                            "علاقة عشوائية لا يمكن التنبؤ بها مسبقاً"
+                        ],
+                        correctIndex: 1,
+                        explanation: "يوضح الشكل وجود علاقة طردية، فارتفاع الطلب مرتبط بالنمو السكاني المتسارع."
+                    },
+                    {
+                        text: "ما الذي يشير إليه السهم الأحمر في الشكل البياني؟",
+                        options: [
+                            "انخفاض ملحوظ في حجم الطلب على المياه",
+                            "استقرار تام في معدلات الاستهلاك المائي",
+                            "ارتفاع متزايد ومستمر في حجم الطلب على المياه",
+                            "تراجع كبير في الأنشطة الاقتصادية والصناعية"
+                        ],
+                        correctIndex: 2,
+                        explanation: "يرمز السهم الأحمر إلى ارتفاع الطلب المتزايد على الموارد المائية المتاحة."
+                    },
+                    {
+                        text: "ما هو الحل الاستراتيجي المقترح لضمان استدامة المياه؟",
+                        options: [
+                            "الاعتماد الكلي على المياه الجوفية التقليدية فقط",
+                            "التحلية وإعادة التدوير مع الحفاظ على الموارد",
+                            "استيراد المياه العذبة من الدول البعيدة جداً",
+                            "التوقف عن الزراعة والصناعة في المنطقة كلياً"
+                        ],
+                        correctIndex: 1,
+                        explanation: "يبرز الشكل التحلية وإعادة التدوير كحلين استراتيجيين للحفاظ على الموارد المائية."
+                    },
+                    {
+                        text: "لماذا تُعدّ المياه السطحية محدودة في دول الخليج حسب الشكل؟",
+                        options: [
+                            "بسبب الطبيعة الجغرافية الصحراوية وقلة الأنهار",
+                            "بسبب ارتفاع أسعارها وتكلفتها المرتفعة جداً",
+                            "بسبب تلوثها الكبير من الأنشطة البشرية المختلفة",
+                            "بسبب بعدها عن المراكز السكانية الحضرية الكبيرة"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تعكس محدودية المياه السطحية الطبيعة الجغرافية الصحراوية وقلة الأنهار في المنطقة."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "الوحدة الخامسة: تقييم حلول ندرة المياه",
+                bloomLevel: "تقييم",
+                badge: "⚖️",
+                emoji: "⭐",
+                contentType: "table",
+                content: `
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>مصدر المياه</th>
+                                <th>التوافر</th>
+                                <th>الاستدامة</th>
+                                <th>التكلفة</th>
+                                <th>الجودة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>المياه الجوفية</td>
+                                <td>متوسط</td>
+                                <td>محدودة</td>
+                                <td>منخفضة</td>
+                                <td>عالية</td>
+                            </tr>
+                            <tr>
+                                <td>التحلية</td>
+                                <td>عالية</td>
+                                <td>مستدامة</td>
+                                <td>عالية</td>
+                                <td>ممتازة</td>
+                            </tr>
+                            <tr>
+                                <td>إعادة التدوير</td>
+                                <td>متاحة</td>
+                                <td>مستدامة جداً</td>
+                                <td>متوسطة</td>
+                                <td>جيدة</td>
+                            </tr>
+                            <tr>
+                                <td>مياه الأمطار</td>
+                                <td>قليلة</td>
+                                <td>متجددة</td>
+                                <td>منخفضة جداً</td>
+                                <td>عالية</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `,
+                questions: [
+                    {
+                        text: "بناءً على الجدول، ما هو المصدر الأكثر استدامة على المدى الطويل؟",
+                        options: [
+                            "المياه الجوفية المستخرجة من أعماق باطن الأرض",
+                            "التحلية وإعادة التدوير باعتبارهما خيارين مستدامين",
+                            "مياه الأمطار الموسمية المتساقطة في فصل الشتاء",
+                            "المياه المستوردة من الدول المجاورة البعيدة"
+                        ],
+                        correctIndex: 1,
+                        explanation: "يظهر الجدول أن التحلية وإعادة التدوير هما المصدران الأكثر استدامة على المدى الطويل."
+                    },
+                    {
+                        text: "ما هو التحدي الرئيسي الذي تواجهه عملية تحلية المياه؟",
+                        options: [
+                            "عدم توفر البحر كمصدر قريب من معظم الدول",
+                            "ارتفاع تكلفة التحلية مقارنة بالمصادر الأخرى",
+                            "صعوبة نقل المياه المحلاة عبر خطوط الأنابيب",
+                            "عدم وجود تقنيات حديثة ومتطورة للتحلية"
+                        ],
+                        correctIndex: 1,
+                        explanation: "وفقاً للجدول، تتميز التحلية بتكلفتها العالية مقارنة بالمصادر التقليدية الأخرى."
+                    },
+                    {
+                        text: "ما هي الميزة الرئيسية لإعادة تدوير المياه في المنطقة؟",
+                        options: [
+                            "استدامتها العالية وانخفاض تكلفتها المتوسطة",
+                            "قدرتها على إنتاج كميات ضخمة جداً من المياه",
+                            "عدم الحاجة إلى بنية تحتية متطورة ومعقدة",
+                            "ملاءمتها لجميع الاستخدامات البشرية والصناعية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تتميز إعادة التدوير باستدامتها العالية جداً وتكلفتها المتوسطة حسب الجدول."
+                    },
+                    {
+                        text: "لماذا تُعدّ مياه الأمطار مصدراً مهماً على الرغم من قلتها؟",
+                        options: [
+                            "لأنها متجددة بشكل طبيعي وتتميز بجودتها العالية",
+                            "لأنها متوفرة بكميات كبيرة جداً في كل الفصول",
+                            "لأن تكلفتها مرتفعة جداً مقارنة بالمصادر الأخرى",
+                            "لأنها لا تحتاج إلى أي عمليات معالجة أو تنقية"
+                        ],
+                        correctIndex: 0,
+                        explanation: "تُعدّ الأمطار متجددة طبيعياً ومنخفضة التكلفة وعالية الجودة رغم قلة كمياتها."
+                    },
+                    {
+                        text: "ما هو التقييم الشامل للحلول المتاحة لأزمة المياه في الخليج؟",
+                        options: [
+                            "لا توجد حلول عملية لمواجهة هذه الأزمة المائية",
+                            "يجب الاعتماد على مصدر واحد فقط من المصادر المتاحة",
+                            "التنوع في المصادر يضمن استدامة الأمن المائي المستقبلي",
+                            "التحلية وحدها كافية لحل جميع المشاكل المائية"
+                        ],
+                        correctIndex: 2,
+                        explanation: "يُظهر الجدول أن تنويع المصادر بين التحلية وإعادة التدوير والجوفية يضمن استدامة الأمن المائي."
+                    }
+                ]
+            }
+        ];
+
+        // ==================== دوال عرض الأقسام ====================
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            const section = document.getElementById(id);
+            if (section) {
+                section.style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ==================== زر البداية ====================
+        document.getElementById('startBtn').addEventListener('click', function() {
+            const name = document.getElementById('studentName').value.trim();
+            const grade = document.getElementById('studentGrade').value.trim();
+            
+            if (!name || !grade) {
+                document.getElementById('errorMsg').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('errorMsg').style.display = 'none';
+            appState.studentName = name;
+            appState.studentGrade = grade;
+            appState.startTime = Date.now();
+            
+            initializeUnits();
+            showUnit(0);
+        });
+
+        // ==================== إنشاء الوحدات ديناميكياً ====================
+        function initializeUnits() {
+            const container = document.getElementById('unitsContainer');
+            container.innerHTML = '';
+
+            units.forEach((unit, unitIndex) => {
+                const unitDiv = document.createElement('div');
+                unitDiv.className = 'section';
+                unitDiv.id = `unit${unitIndex}Section`;
+                
+                unitDiv.innerHTML = `
+                    <div class="container">
+                        <div class="unit-header">
+                            <span class="unit-badge">${unit.badge}</span>
+                            <h1 class="unit-title">${unit.title}</h1>
+                            <p class="unit-subtitle">مستوى بلوم: ${unit.bloomLevel}</p>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h3>${unit.emoji} ${unit.contentType === 'text' ? 'اقرأ النص التالي' : 
+                                 unit.contentType === 'svg' ? 'تأمّل الشكل البياني' : 
+                                 'ادرس الجدول التالي'}</h3>
+                            
+                            ${unit.contentType === 'text' ? 
+                                `<div class="text-content">${unit.content}</div>` :
+                              unit.contentType === 'svg' ?
+                                `<div class="svg-container">${unit.content}</div>` :
+                                `<div>${unit.content}</div>`
+                            }
+                            
+                            <div style="text-align: center; margin-top: 25px;">
+                                <button class="btn-secondary" onclick="startUnitQuestions(${unitIndex})">
+                                    ابدأ الأسئلة ▶
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="questionsContainer${unitIndex}"></div>
+                        
+                        <div class="navigation-buttons">
+                            <button class="btn-secondary next-question-btn" id="nextQuestionBtn${unitIndex}" 
+                                    onclick="nextQuestion(${unitIndex})">
+                                السؤال التالي ⬅
+                            </button>
+                            <button class="btn-secondary next-unit-btn" id="nextUnitBtn${unitIndex}" 
+                                    onclick="nextUnit(${unitIndex})">
+                                ${unitIndex < 4 ? 'الوحدة التالية ⬅' : 'إنهاء وعرض النتيجة 🎉'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(unitDiv);
+            });
+        }
+
+        // ==================== عرض وحدة ====================
+        function showUnit(unitIndex) {
+            appState.currentUnit = unitIndex;
+            appState.currentQuestion = 0;
+            appState.answeredInUnit = 0;
+            showSection(`unit${unitIndex}Section`);
+        }
+
+        // ==================== بدء أسئلة الوحدة ====================
+        function startUnitQuestions(unitIndex) {
+            showQuestion(unitIndex, 0);
+        }
+
+        // ==================== عرض سؤال ====================
+        function showQuestion(unitIndex, questionIndex) {
+            const unit = units[unitIndex];
+            const question = unit.questions[questionIndex];
+            const container = document.getElementById(`questionsContainer${unitIndex}`);
+            
+            // خلط الخيارات
+            const shuffled = shuffleOptions(question);
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="badge">${unit.badge} ${unit.bloomLevel}</span>
+                        <span class="q-number">سؤال ${appState.answers.length + 1} / 25</span>
+                    </div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+            `;
+            
+            shuffled.forEach((opt, idx) => {
+                html += `
+                    <button class="option-btn" data-correct="${opt.isCorrect}" 
+                            onclick="selectAnswer(${unitIndex}, ${questionIndex}, this, '${escape(opt.text)}', '${escape(question.explanation)}')">
+                        <span>${String.fromCharCode(65 + idx)}. ${opt.text}</span>
+                    </button>
+                `;
+            });
+            
+            html += `
+                    </div>
+                    <div class="feedback" id="feedback${unitIndex}-${questionIndex}"></div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            
+            // إخفاء أزرار التنقل
+            document.getElementById(`nextQuestionBtn${unitIndex}`).style.display = 'none';
+            document.getElementById(`nextUnitBtn${unitIndex}`).style.display = 'none';
+            
+            window.scrollTo(0, document.querySelector('.question-card').offsetTop - 20);
+        }
+
+        // ==================== خلط الخيارات ====================
+        function shuffleOptions(question) {
+            const combined = question.options.map((opt, idx) => ({
+                text: opt,
+                isCorrect: idx === question.correctIndex
+            }));
+            
+            for (let i = combined.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [combined[i], combined[j]] = [combined[j], combined[i]];
+            }
+            
+            return combined;
+        }
+
+        // ==================== اختيار إجابة ====================
+        function selectAnswer(unitIndex, questionIndex, btn, selectedText, explanation) {
+            selectedText = unescape(selectedText);
+            explanation = unescape(explanation);
+            
+            const isCorrect = btn.dataset.correct === 'true';
+            
+            // حفظ الإجابة
+            appState.answers.push({
+                unit: unitIndex + 1,
+                question: questionIndex + 1,
+                selected: selectedText,
+                correct: isCorrect
+            });
+            
+            if (isCorrect) {
+                appState.score += 4;
+            }
+            
+            appState.answeredInUnit++;
+            appState.currentQuestion++;
+            
+            // عرض التغذية الراجعة
+            const feedback = document.getElementById(`feedback${unitIndex}-${questionIndex}`);
+            feedback.style.display = 'block';
+            feedback.className = isCorrect ? 'feedback feedback-correct' : 'feedback feedback-wrong';
+            feedback.innerHTML = `
+                ${isCorrect ? '✅ <strong>إجابة صحيحة!</strong>' : '❌ <strong>إجابة خاطئة</strong>'}
+                <div class="feedback-explanation">${explanation}</div>
+            `;
+            
+            // تعطيل الأزرار وتحديد الإجابة الصحيحة
+            const allBtns = btn.parentElement.querySelectorAll('.option-btn');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b.dataset.correct === 'true') {
+                    b.classList.add('correct');
+                } else if (b === btn && !isCorrect) {
+                    b.classList.add('wrong');
+                }
+            });
+            
+            // إظهار الزر المناسب
+            setTimeout(() => {
+                if (appState.answeredInUnit < 5) {
+                    document.getElementById(`nextQuestionBtn${unitIndex}`).style.display = 'inline-block';
+                } else {
+                    document.getElementById(`nextUnitBtn${unitIndex}`).style.display = 'inline-block';
+                }
+            }, 800);
+        }
+
+        // ==================== السؤال التالي ====================
+        function nextQuestion(unitIndex) {
+            if (appState.currentQuestion < 5) {
+                showQuestion(unitIndex, appState.currentQuestion);
+            }
+        }
+
+        // ==================== الوحدة التالية ====================
+        function nextUnit(unitIndex) {
+            appState.currentQuestion = 0;
+            appState.answeredInUnit = 0;
+            
+            if (unitIndex < 4) {
+                showUnit(unitIndex + 1);
+            } else {
+                showResults();
+            }
+        }
+
+        // ==================== عرض النتائج ====================
+        function showResults() {
+            const endTime = Date.now();
+            const duration = Math.round((endTime - appState.startTime) / 1000 / 60);
+            const percentage = Math.round((appState.score / 100) * 100);
+            const correctCount = appState.answers.filter(a => a.correct).length;
+            const wrongCount = 25 - correctCount;
+            const grade = getGradeLabel(percentage);
+            
+            document.getElementById('finalScore').textContent = `${appState.score} / 100`;
+            document.getElementById('finalPercentage').textContent = `${percentage}%`;
+            document.getElementById('finalGrade').innerHTML = `${grade.label} ${grade.emoji}`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+            document.getElementById('timeTaken').textContent = `${duration} دقيقة`;
+            
+            saveResult();
+            showSection('resultSection');
+            
+            setTimeout(() => {
+                generateCertificate();
+            }, 500);
+        }
+
+        // ==================== توليد الشهادة ====================
+        function generateCertificate() {
+            const canvas = document.getElementById('certificateCanvas');
+            if (!canvas) return;
+            
+            canvas.width = 900;
+            canvas.height = 640;
+            const ctx = canvas.getContext('2d');
+            
+            // الخلفية
+            const bgGrad = ctx.createLinearGradient(0, 0, 900, 640);
+            bgGrad.addColorStop(0, '#fffde7');
+            bgGrad.addColorStop(0.5, '#f9fbe7');
+            bgGrad.addColorStop(1, '#fff8e1');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 900, 640);
+            
+            // الإطار الخارجي
+            ctx.strokeStyle = '#b8860b';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(18, 18, 864, 604);
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(28, 28, 844, 584);
+            
+            // العنوان
+            ctx.fillStyle = '#b8860b';
+            ctx.font = 'bold 36px "Cairo", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('🎓 شهادة إنجاز أكاديمي', 450, 120);
+            
+            // خط تزييني
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(200, 135);
+            ctx.lineTo(700, 135);
+            ctx.stroke();
+            
+            // نص تقديم
+            ctx.fillStyle = '#4a4a4a';
+            ctx.font = '18px "Cairo", sans-serif';
+            ctx.fillText('تُمنح هذه الشهادة إلى', 450, 180);
+            
+            // اسم الطالب
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = 'bold 32px "Cairo", serif';
+            ctx.fillText(appState.studentName, 450, 230);
+            
+            // خط تحت الاسم
+            const nameWidth = ctx.measureText(appState.studentName).width;
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(450 - nameWidth/2 - 20, 240);
+            ctx.lineTo(450 + nameWidth/2 + 20, 240);
+            ctx.stroke();
+            
+            // الشعبة
+            ctx.fillStyle = '#555';
+            ctx.font = '17px "Cairo", sans-serif';
+            ctx.fillText(`الشعبة: ${appState.studentGrade}`, 450, 270);
+            
+            // نص الإنجاز
+            ctx.fillStyle = '#333';
+            ctx.font = '16px "Cairo", sans-serif';
+            ctx.fillText('لإتمامه/ها النشاط التعليمي بنجاح وتحقيقه/ها:', 450, 310);
+            
+            // الدرجة
+            const pct = Math.round((appState.score / 100) * 100);
+            ctx.fillStyle = '#b8860b';
+            ctx.font = 'bold 28px "Cairo", serif';
+            ctx.fillText(`${appState.score} / 100 درجة (${pct}%)`, 450, 355);
+            
+            // التقييم
+            const grade = getGradeLabel(pct);
+            ctx.fillStyle = '#2e7d32';
+            ctx.font = 'bold 22px "Cairo", serif';
+            ctx.fillText(`${grade.label} ${grade.emoji}`, 450, 395);
+            
+            // خط فاصل
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(80, 420);
+            ctx.lineTo(820, 420);
+            ctx.stroke();
+            
+            // اسم المدرسة
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = 'bold 15px "Cairo", sans-serif';
+            ctx.fillText('🎓 مدرسة محمد بن راشد الحلقة الثالثة – بنين – دبي', 450, 455);
+            
+            // التوقيعات
+            ctx.fillStyle = '#333';
+            ctx.font = '14px "Cairo", sans-serif';
+            ctx.fillText('المعلم', 250, 495);
+            ctx.beginPath();
+            ctx.moveTo(160, 510);
+            ctx.lineTo(340, 510);
+            ctx.stroke();
+            ctx.font = 'bold 14px "Cairo", sans-serif';
+            ctx.fillText('رائد السقار', 250, 530);
+            
+            ctx.font = '14px "Cairo", sans-serif';
+            ctx.fillText('مدير المدرسة', 650, 495);
+            ctx.beginPath();
+            ctx.moveTo(560, 510);
+            ctx.lineTo(740, 510);
+            ctx.stroke();
+            ctx.font = 'bold 14px "Cairo", sans-serif';
+            ctx.fillText('عبدالله علي عيسى', 650, 530);
+            
+            // ختم دائري
+            ctx.save();
+            ctx.translate(450, 500);
+            ctx.beginPath();
+            ctx.arc(0, 0, 38, 0, Math.PI * 2);
+            ctx.strokeStyle = '#2e7d32';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.font = '28px serif';
+            ctx.fillText('✓', 0, 10);
+            ctx.restore();
+            
+            // التاريخ
+            ctx.fillStyle = '#888';
+            ctx.font = '13px "Cairo", sans-serif';
+            const today = new Date().toLocaleDateString('ar-AE');
+            ctx.fillText(today, 450, 580);
+            
+            canvas.style.display = 'block';
+            document.getElementById('downloadCertBtn').style.display = 'inline-block';
+        }
+
+        // ==================== تحميل الشهادة ====================
+        document.getElementById('downloadCertBtn').addEventListener('click', function() {
+            const canvas = document.getElementById('certificateCanvas');
+            const link = document.createElement('a');
+            link.download = `شهادة_${appState.studentName}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        });
+
+        // ==================== التقييم ====================
+        function getGradeLabel(pct) {
+            if (pct >= 90) return { label: 'ممتاز', emoji: '🌟' };
+            if (pct >= 80) return { label: 'جيد جداً', emoji: '⭐' };
+            if (pct >= 70) return { label: 'جيد', emoji: '✅' };
+            if (pct >= 60) return { label: 'مقبول', emoji: '🔵' };
+            return { label: 'يحتاج تحسين', emoji: '🔴' };
+        }
+
+        // ==================== حفظ النتيجة ====================
+        function saveResult() {
+            const results = JSON.parse(localStorage.getItem('lmsResults') || '[]');
+            const pct = Math.round((appState.score / 100) * 100);
+            
+            results.push({
+                name: appState.studentName,
+                grade: appState.studentGrade,
+                score: appState.score,
+                percentage: pct,
+                level: getGradeLabel(pct).label,
+                date: new Date().toLocaleDateString('ar-AE'),
+                timestamp: Date.now()
+            });
+            
+            localStorage.setItem('lmsResults', JSON.stringify(results));
+        }
+
+        // ==================== لوحة المعلم ====================
+        function showTeacherDashboard() {
+            const results = JSON.parse(localStorage.getItem('lmsResults') || '[]');
+            
+            if (results.length === 0) {
+                alert('لا توجد بيانات حتى الآن');
+                return;
+            }
+            
+            // الإحصائيات
+            const totalStudents = results.length;
+            const avgScore = Math.round(results.reduce((sum, r) => sum + r.score, 0) / totalStudents);
+            const maxScore = Math.max(...results.map(r => r.score));
+            const passRate = Math.round((results.filter(r => r.percentage >= 60).length / totalStudents) * 100);
+            
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${totalStudents}</div>
+                    <div class="dashboard-stat-label">إجمالي الطلاب</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${avgScore}</div>
+                    <div class="dashboard-stat-label">متوسط الدرجات</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${maxScore}</div>
+                    <div class="dashboard-stat-label">أعلى درجة</div>
+                </div>
+                <div class="dashboard-stat">
+                    <div class="dashboard-stat-number">${passRate}%</div>
+                    <div class="dashboard-stat-label">نسبة النجاح</div>
+                </div>
+            `;
+            
+            // جدول الطلاب
+            let tableHTML = '';
+            results.slice().reverse().forEach((r, idx) => {
+                tableHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${r.name}</td>
+                        <td>${r.grade}</td>
+                        <td>${r.score}</td>
+                        <td>${r.percentage}%</td>
+                        <td>${r.level}</td>
+                        <td>${r.date}</td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('studentsTableBody').innerHTML = tableHTML;
+            showSection('teacherSection');
+        }
+
+        // ==================== مسح البيانات ====================
+        function clearAllData() {
+            if (confirm('هل أنت متأكد من مسح جميع البيانات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                localStorage.removeItem('lmsResults');
+                alert('تم مسح جميع البيانات بنجاح');
+                location.reload();
+            }
+        }
+
+        // ==================== دالة مساعدة ====================
+        function escape(str) {
+            return String(str).replace(/'/g, "\\'").replace(/"/g, '\\"');
+        }
+
+        function unescape(str) {
+            return String(str).replace(/\\'/g, "'").replace(/\\"/g, '"');
+        }
+    </script>
+
+</body>
+</html>
+```
